@@ -1,0 +1,6 @@
+{
+  "name": "Baki Hanma Workout & Progress Tracker",
+  "description": "Anime-inspired elite workout cycle with interval timers, rep counters, Baki reference poster, and AI training coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
