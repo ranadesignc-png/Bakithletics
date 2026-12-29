@@ -21,6 +21,21 @@
   </head>
   <body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-red-500/30 selection:text-white">
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script id="vite-dev-entry" type="module" src="/src/main.tsx"></script>
+    <script>
+      if (
+        /\.github\.io$/i.test(window.location.hostname) &&
+        document.getElementById('vite-dev-entry') &&
+        !/\/docs\/?$/i.test(window.location.pathname)
+      ) {
+        var p = window.location.pathname;
+        var base = p.endsWith('/index.html')
+          ? p.slice(0, -10)
+          : p.endsWith('/')
+            ? p
+            : p + '/';
+        window.location.replace(base + 'docs/' + window.location.search + window.location.hash);
+      }
+    </script>
   </body>
 </html>
