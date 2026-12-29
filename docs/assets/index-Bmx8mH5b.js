@@ -13537,6 +13537,7 @@ var CalendarView = ({ calendar, logs, streak, onUpdateDay, onDeleteLog }) => {
 	});
 };
 // src/utils/device.ts
+var import_react_dom = require_react_dom();
 /**
 * Maintient l'écran de l'iPhone allumé pendant une séance active (iOS Safari 16.4+).
 * Se libère automatiquement à la fin ou quand l'onglet passe en arrière-plan.
@@ -13694,20 +13695,16 @@ var PWAInstallButton = ({ variant = "inline" }) => {
 		}), isInstallable ? "Installer l’app" : "Guide iPhone 16"]
 	}), showIOSGuide && /* @__PURE__ */ import_jsx_runtime.jsx(IOSInstallModal, { onClose: () => setShowIOSGuide(false) })] });
 };
-var IOSInstallModal = ({ onClose }) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-	className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/85 p-0 sm:p-4",
+var IOSInstallModal = ({ onClose }) => import_react_dom.createPortal(/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+	className: "fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4",
 	role: "dialog",
 	"aria-modal": "true",
 	"aria-labelledby": "ios-install-title",
 	onClick: onClose,
 	children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "w-full sm:max-w-md bg-[#111216] border border-zinc-800 rounded-t-3xl sm:rounded-2xl p-6 space-y-5 anim-fade-in",
+		className: "w-full sm:max-w-md bg-[#111216] border border-zinc-800 rounded-2xl p-6 space-y-5 anim-fade-in",
 		onClick: (e) => e.stopPropagation(),
 		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "sm:hidden w-10 h-1 bg-zinc-700 rounded-full mx-auto -mt-2",
-				"aria-hidden": "true"
-			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex items-start justify-between gap-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
@@ -13787,7 +13784,7 @@ var IOSInstallModal = ({ onClose }) => /* @__PURE__ */ import_jsx_runtime.jsx("d
 			})
 		]
 	})
-});
+}), document.body);
 // src/components/DashboardView.tsx
 var DashboardView = ({ programs, logs, streak, onStartProgram, onOpenBuilder, onEditProgram, onDeleteCustomProgram, onBrowseExercises }) => {
 	const totalSessions = logs.length;
@@ -14348,6 +14345,19 @@ var ExercisesView = ({ auraEnabled, onToggleAura, personalRecords, onSavePr, onT
 		setPrDraft(currentPr ? String(currentPr) : "");
 		setPrSaved(false);
 	};
+	import_react.useEffect(() => {
+		if (!selected) return;
+		const prevOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") setSelected(null);
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => {
+			document.body.style.overflow = prevOverflow;
+			window.removeEventListener("keydown", onKeyDown);
+		};
+	}, [selected]);
 	const handleSavePr = (e) => {
 		e.preventDefault();
 		if (!selected) return;
@@ -14479,20 +14489,16 @@ var ExercisesView = ({ auraEnabled, onToggleAura, personalRecords, onSavePr, onT
 					}, ex.id);
 				})
 			}),
-			selected && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/85 p-0 sm:p-4",
+			selected && import_react_dom.createPortal(/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4",
 				role: "dialog",
 				"aria-modal": "true",
 				"aria-labelledby": "exercise-detail-title",
 				onClick: () => setSelected(null),
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto bg-[#111216] border border-zinc-800 rounded-t-3xl sm:rounded-2xl p-5 sm:p-7 space-y-6 anim-fade-in",
+					className: "w-full sm:max-w-3xl max-h-[88dvh] overflow-y-auto bg-[#111216] border border-zinc-800 rounded-2xl p-5 sm:p-7 space-y-6 anim-fade-in shadow-2xl",
 					onClick: (e) => e.stopPropagation(),
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "sm:hidden w-10 h-1 bg-zinc-700 rounded-full mx-auto -mt-1 mb-2",
-							"aria-hidden": "true"
-						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-start justify-between gap-4",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
@@ -14650,7 +14656,7 @@ var ExercisesView = ({ auraEnabled, onToggleAura, personalRecords, onSavePr, onT
 						})
 					]
 				})
-			})
+			}), document.body)
 		]
 	});
 };
@@ -15248,7 +15254,7 @@ var ProgressView = ({ appState, logs, personalRecords, prHistory, onSavePr, onDe
 					}, log.id))
 				})]
 			}),
-			confirmReset && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			confirmReset && import_react_dom.createPortal(/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4",
 				role: "dialog",
 				"aria-modal": "true",
@@ -15282,7 +15288,7 @@ var ProgressView = ({ appState, logs, personalRecords, prHistory, onSavePr, onDe
 						})]
 					})]
 				})
-			})
+			}), document.body)
 		]
 	});
 };

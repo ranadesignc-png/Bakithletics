@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Download, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { EXERCISES } from '../data/bakiData';
 import type { AppState, PersonalRecord, PrHistoryPoint, WorkoutLog } from '../types';
@@ -471,48 +472,50 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       )}
 
       {/* In-app Reset Confirmation Modal */}
-      {confirmReset && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="reset-dialog-title"
-          onClick={() => setConfirmReset(false)}
-        >
+      {confirmReset &&
+        createPortal(
           <div
-            className="w-full max-w-md bg-[#111216] border border-zinc-800 rounded-2xl p-6 space-y-5"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reset-dialog-title"
+            onClick={() => setConfirmReset(false)}
           >
-            <div>
-              <h2 id="reset-dialog-title" className="font-display text-2xl font-bold text-white">
-                Réinitialiser le dojo ?
-              </h2>
-              <p className="text-sm text-zinc-400 mt-2 leading-relaxed">
-                Cette action efface l’historique des séances, le calendrier, les records personnels et les circuits personnalisés enregistrés localement.
-              </p>
+            <div
+              className="w-full max-w-md bg-[#111216] border border-zinc-800 rounded-2xl p-6 space-y-5"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div>
+                <h2 id="reset-dialog-title" className="font-display text-2xl font-bold text-white">
+                  Réinitialiser le dojo ?
+                </h2>
+                <p className="text-sm text-zinc-400 mt-2 leading-relaxed">
+                  Cette action efface l’historique des séances, le calendrier, les records personnels et les circuits personnalisés enregistrés localement.
+                </p>
+              </div>
+              <div className="flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(false)}
+                  className="min-h-[44px] px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 cursor-pointer"
+                >
+                  Annuler
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onResetAll();
+                    setConfirmReset(false);
+                  }}
+                  className="min-h-[44px] px-4 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-semibold text-white cursor-pointer"
+                >
+                  Tout effacer
+                </button>
+              </div>
             </div>
-            <div className="flex items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setConfirmReset(false)}
-                className="min-h-[44px] px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 cursor-pointer"
-              >
-                Annuler
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onResetAll();
-                  setConfirmReset(false);
-                }}
-                className="min-h-[44px] px-4 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-semibold text-white cursor-pointer"
-              >
-                Tout effacer
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

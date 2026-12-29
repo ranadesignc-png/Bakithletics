@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Play, Search, X } from 'lucide-react';
 import { CATEGORIES, EXERCISES } from '../data/bakiData';
 import type { Exercise, ExerciseCategory, PersonalRecord } from '../types';
@@ -47,6 +48,20 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     setPrDraft(currentPr ? String(currentPr) : '');
     setPrSaved(false);
   };
+
+  useEffect(() => {
+    if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selected]);
 
   const handleSavePr = (e: React.FormEvent) => {
     e.preventDefault();
@@ -186,21 +201,20 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
         </div>
       )}
 
-      {/* Detail Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/85 p-0 sm:p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="exercise-detail-title"
-          onClick={() => setSelected(null)}
-        >
+      {/* Detail Popup Modal (portaled to body so it always opens in the current viewport) */}
+      {selected &&
+        createPortal(
           <div
-            className="w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto bg-[#111216] border border-zinc-800 rounded-t-3xl sm:rounded-2xl p-5 sm:p-7 space-y-6 anim-fade-in"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="exercise-detail-title"
+            onClick={() => setSelected(null)}
           >
-            {/* Mobile grab bar */}
-            <div className="sm:hidden w-10 h-1 bg-zinc-700 rounded-full mx-auto -mt-1 mb-2" aria-hidden="true" />
+            <div
+              className="w-full sm:max-w-3xl max-h-[88dvh] overflow-y-auto bg-[#111216] border border-zinc-800 rounded-2xl p-5 sm:p-7 space-y-6 anim-fade-in shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
 
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -313,9 +327,10 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 S’entraîner dessus
               </button>
             </div>
-          </div>
-        </div>
-      )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

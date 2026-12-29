@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Download, Share, Smartphone, X } from 'lucide-react';
 import { usePWAInstall } from '../utils/device';
 
@@ -76,63 +77,63 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'i
   );
 };
 
-const IOSInstallModal: React.FC<{ onClose: () => void }> = ({ onClose }) => (
-  <div
-    className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/85 p-0 sm:p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="ios-install-title"
-    onClick={onClose}
-  >
+const IOSInstallModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
+  createPortal(
     <div
-      className="w-full sm:max-w-md bg-[#111216] border border-zinc-800 rounded-t-3xl sm:rounded-2xl p-6 space-y-5 anim-fade-in"
-      onClick={(e) => e.stopPropagation()}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ios-install-title"
+      onClick={onClose}
     >
-      <div className="sm:hidden w-10 h-1 bg-zinc-700 rounded-full mx-auto -mt-2" aria-hidden="true" />
-
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h2 id="ios-install-title" className="font-display text-2xl font-bold text-white">
-            Ajouter à l’écran d’accueil
-          </h2>
-          <p className="text-xs text-zinc-400 mt-1">Sur iPhone 16 avec Safari</p>
+      <div
+        className="w-full sm:max-w-md bg-[#111216] border border-zinc-800 rounded-2xl p-6 space-y-5 anim-fade-in"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2 id="ios-install-title" className="font-display text-2xl font-bold text-white">
+              Ajouter à l’écran d’accueil
+            </h2>
+            <p className="text-xs text-zinc-400 mt-1">Sur iPhone 16 avec Safari</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 cursor-pointer shrink-0"
+            aria-label="Fermer le guide d’installation"
+          >
+            <X className="w-5 h-5" aria-hidden="true" />
+          </button>
         </div>
+
+        <ol className="space-y-3 text-sm text-zinc-200 leading-relaxed">
+          <li className="flex gap-3">
+            <span className="font-mono-num text-xs font-semibold text-red-400 mt-1 shrink-0">1.</span>
+            <span>Ouvrez cette page dans <strong>Safari</strong> sur votre iPhone 16.</span>
+          </li>
+          <li className="flex gap-3">
+            <span className="font-mono-num text-xs font-semibold text-red-400 mt-1 shrink-0">2.</span>
+            <span>Touchez l’icône <strong>Partager</strong> (carré avec une flèche vers le haut) en bas de Safari.</span>
+          </li>
+          <li className="flex gap-3">
+            <span className="font-mono-num text-xs font-semibold text-red-400 mt-1 shrink-0">3.</span>
+            <span>Descendez et sélectionnez <strong>Sur l’écran d’accueil</strong>, puis touchez <strong>Ajouter</strong>.</span>
+          </li>
+          <li className="flex gap-3">
+            <span className="font-mono-num text-xs font-semibold text-red-400 mt-1 shrink-0">4.</span>
+            <span>Lancez ensuite <strong>Baki Dojo</strong> depuis l’icône : toutes les images et séances fonctionnent même hors-ligne.</span>
+          </li>
+        </ol>
+
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 cursor-pointer shrink-0"
-          aria-label="Fermer le guide d’installation"
+          className="w-full min-h-[46px] rounded-xl bg-red-600 hover:bg-red-500 text-sm font-semibold text-white cursor-pointer"
         >
-          <X className="w-5 h-5" aria-hidden="true" />
+          Compris
         </button>
       </div>
-
-      <ol className="space-y-3 text-sm text-zinc-200 leading-relaxed">
-        <li className="flex gap-3">
-          <span className="font-mono-num text-xs font-semibold text-red-400 mt-1 shrink-0">1.</span>
-          <span>Ouvrez cette page dans <strong>Safari</strong> sur votre iPhone 16.</span>
-        </li>
-        <li className="flex gap-3">
-          <span className="font-mono-num text-xs font-semibold text-red-400 mt-1 shrink-0">2.</span>
-          <span>Touchez l’icône <strong>Partager</strong> (carré avec une flèche vers le haut) en bas de Safari.</span>
-        </li>
-        <li className="flex gap-3">
-          <span className="font-mono-num text-xs font-semibold text-red-400 mt-1 shrink-0">3.</span>
-          <span>Descendez et sélectionnez <strong>Sur l’écran d’accueil</strong>, puis touchez <strong>Ajouter</strong>.</span>
-        </li>
-        <li className="flex gap-3">
-          <span className="font-mono-num text-xs font-semibold text-red-400 mt-1 shrink-0">4.</span>
-          <span>Lancez ensuite <strong>Baki Dojo</strong> depuis l’icône : toutes les images et séances fonctionnent même hors-ligne.</span>
-        </li>
-      </ol>
-
-      <button
-        type="button"
-        onClick={onClose}
-        className="w-full min-h-[46px] rounded-xl bg-red-600 hover:bg-red-500 text-sm font-semibold text-white cursor-pointer"
-      >
-        Compris
-      </button>
-    </div>
-  </div>
-);
+    </div>,
+    document.body
+  );
